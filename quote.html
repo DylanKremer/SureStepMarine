@@ -389,6 +389,7 @@
 
 </style>
 <link rel="stylesheet" href="assets/mobile.css">
+<style>.intake-notice{border:1px solid #b7d3e6;border-radius:10px;background:#e9f4fb;padding:14px 16px;margin:0 0 16px;color:#123955;line-height:1.5}.intake-unavailable>:not(.intake-notice){display:none!important}</style>
 </head>
 <body>
   <header>
@@ -428,9 +429,10 @@
     <section class="page">
       <div class="wrap layout">
         <form class="form-card" id="quoteForm"
-          action="https://formsubmit.co/surestepmarine@gmail.com"
+          data-intake inert
           method="POST"
           enctype="multipart/form-data">
+          <p class="intake-notice" role="status" tabindex="-1">Online submission is not yet available. Please contact Sure Step Marine at (843) 481-5507 or surestepmarine@gmail.com.</p>
           <input type="hidden" name="_subject" value="New Sure Step Marine Quote Request" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
           <input type="hidden" name="_template" value="table" />
@@ -538,7 +540,7 @@
           <div class="form-section">
             <div class="submit-row">
               <div class="submit-note">Submitting this form sends your project information and uploads to Sure Step Marine for review. Final pricing is confirmed after we have enough information to accurately scope the job.</div>
-              <button class="btn btn-primary submit-btn" type="submit">Submit Quote Request</button>
+              <button class="btn btn-primary submit-btn" type="submit" disabled>Submit Quote Request</button>
             </div>
             
           </div>
@@ -654,5 +656,6 @@
 })();
 </script>
 
+<script src="assets/form-gate.js"></script>
 </body>
 </html>

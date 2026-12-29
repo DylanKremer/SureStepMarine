@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Purchase a Sure Step Marine EVA/PE decking sample kit.">
-<title>Purchase Sample Kit | Sure Step Marine</title>
+<meta name="description" content="Request pricing for a Sure Step Marine EVA/PE decking sample kit.">
+<title>Request Sample Kit Pricing | Sure Step Marine</title>
 <style>
 :root{--bg:#f4f8fb;--panel:#fff;--text:#10202e;--muted:#5f6f7d;--accent:#0b7fd1;--line:rgba(16,32,46,.12);--max:980px}
 *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
@@ -68,6 +68,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 
 </style>
 <link rel="stylesheet" href="assets/mobile.css">
+<style>.intake-notice{border:1px solid #b7d3e6;border-radius:10px;background:#e9f4fb;padding:14px 16px;margin:0 0 16px;color:#123955;line-height:1.5}.intake-unavailable>:not(.intake-notice){display:none!important}</style>
 </head>
 <body>
 <header><div class="wrap"><nav>
@@ -77,20 +78,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 
 <section class="hero"><div class="wrap">
 <div class="eyebrow">Sure Step Marine product</div>
-<h1>Purchase a Sample Kit</h1>
-<p>Order a physical sample kit so you can compare colors and material combinations in person before making a final selection.</p>
+<h1>Request a Sample Kit</h1>
+<p>Compare colors and material combinations in person before making a final selection. Request kit pricing and shipping; no payment is collected on this page.</p>
 </div></section>
 
 <main class="page"><div class="wrap">
-<form class="card" action="https://formsubmit.co/surestepmarine@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Sure Step Marine Sample Kit Order">
+<form class="card" data-intake inert method="POST">
+<p class="intake-notice" role="status" tabindex="-1">Online submission is not yet available. Please contact Sure Step Marine at (843) 481-5507 or surestepmarine@gmail.com.</p>
+<input type="hidden" name="_subject" value="Sure Step Marine Sample Kit Pricing Request">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
 
 <div class="section">
-<h2>Order Details</h2>
-<p>Choose how many sample kits you would like to order.</p>
+<h2>Kit Request Details</h2>
+<p>Choose how many sample kits you are interested in.</p>
 <div class="grid2">
 <div class="field"><label for="quantity">Quantity</label>
 <select id="quantity" name="quantity" required style="width:100%;border:1px solid rgba(16,32,46,.16);border-radius:8px;background:#fbfdff;padding:13px 14px;color:var(--text);font:inherit">
@@ -101,12 +103,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 </select></div>
 <div class="field"><label>Product</label><input value="Sure Step Marine EVA/PE Sample Kit" readonly></div>
 </div>
-<div class="note" style="margin-top:12px;">After the order is submitted, Sure Step Marine will confirm the current kit price, shipping total, and secure payment details before fulfillment.</div>
+<div class="note" style="margin-top:12px;">We will confirm pricing and shipping before any order is placed. No payment is collected on this form.</div>
 </div>
 
 <div class="section">
 <h2>Contact Information</h2>
-<p>Who should receive the order confirmation and payment details?</p>
+<p>Who should receive the kit pricing and shipping estimate?</p>
 <div class="grid2">
 <div class="field"><label for="name">Name</label><input id="name" name="name" required></div>
 <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required></div>
@@ -115,13 +117,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 </div>
 
 <div class="section">
-<h2>Shipping Information</h2>
-<p>Where should the sample kit be sent?</p>
+<h2>Shipping Estimate</h2>
+<p>Enter your ZIP code for an estimate. We will confirm the shipping address after you accept the total.</p>
 <div class="grid2">
-<div class="field full"><label for="address">Street Address</label><input id="address" name="shipping_address" required></div>
-<div class="field"><label for="city">City</label><input id="city" name="city" required></div>
-<div class="field"><label for="state">State</label><input id="state" name="state" required></div>
-<div class="field"><label for="zip">ZIP Code</label><input id="zip" name="zip" required></div>
+<div class="field"><label for="zip">ZIP Code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" required></div>
 </div>
 </div>
 
@@ -138,8 +137,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 
 <div class="section">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
-<div class="note">We’ll confirm the order total, shipping, and payment details before the sample kit is fulfilled.</div>
-<button class="btn btn-primary" type="submit">Place Sample Kit Order</button>
+<div class="note">We’ll confirm the price and shipping before you decide whether to order.</div>
+<button class="btn btn-primary" type="submit" disabled>Request Kit Pricing</button>
 </div>
 </div>
 </form>
@@ -147,5 +146,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;background:#fff;colo
 
 <footer><div class="wrap">Sure Step Marine · Custom Marine Decking · Murrells Inlet, SC</div></footer>
 <script src="assets/mobile.js"></script>
+<script src="assets/form-gate.js"></script>
 </body>
 </html>
