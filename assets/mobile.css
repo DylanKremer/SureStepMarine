@@ -155,3 +155,9 @@ main #starboard.topo:before{opacity:.12;mix-blend-mode:screen}
 main #starboard .section-head p{color:#d6e6f3}
 main #starboard .product-card{color:#10283f}
 main #starboard .btn-secondary{background:#f7fbff;color:#102d49;border-color:#c9dbe8}
+
+/* White information cards retain readable text inside the navy hero. */
+main .hero aside.hero-card{color:#102d49}
+main .hero aside.hero-card h3,main .hero aside.hero-card h2{color:#102d49}
+main .hero aside.hero-card .eyebrow{color:#086da9}
+img[alt="Sure Step Marine logo"]{height:auto}
