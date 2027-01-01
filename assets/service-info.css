@@ -1,0 +1,15 @@
+/* Site-wide contact and service region */
+.ssm-footer-contact{display:grid;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid #a5c2d8;line-height:1.5;color:#17324a}
+.ssm-footer-region{display:grid;gap:4px;font-size:.91rem}
+.ssm-footer-region strong{font-size:1rem}
+.ssm-footer-links{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center}
+.ssm-footer-links a{color:#075a94;text-decoration:underline;font-weight:700;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.ssm-footer-links a:focus-visible{outline:3px solid #5fb4ef;outline-offset:3px}
+.ssm-service-strip{padding:24px 0;background:#eaf4fb;border-top:1px solid #b9d4e6;border-bottom:1px solid #b9d4e6}
+.ssm-service-strip h2{margin:0 0 8px;color:#17324a;font-size:clamp(1.2rem,2.4vw,1.75rem);letter-spacing:-.02em;line-height:1.2}
+.ssm-service-strip p{margin:0 0 8px;max-width:780px;color:#314d65}
+.ssm-service-strip a{font-weight:800;color:#075a94;text-decoration:underline}
+.ssm-booking{margin:14px 0;padding:14px 16px;border:1px solid #b7d3e6;border-radius:10px;background:#e9f4fb;color:#123955}
+.ssm-booking p{margin:0 0 6px}
+@media(min-width:981px) and (max-width:1250px){header nav{gap:12px!important}.brand img{width:190px!important}.nav-links{gap:12px!important;font-size:.87rem!important}.nav-links a{white-space:nowrap}.nav-cta{padding:10px 12px!important;white-space:nowrap}}
+@media(max-width:600px){.ssm-footer-links{display:grid;gap:1px}.ssm-service-strip{padding:24px 0!important}}
