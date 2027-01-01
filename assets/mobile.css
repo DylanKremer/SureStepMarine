@@ -161,3 +161,12 @@ main .hero aside.hero-card{color:#102d49}
 main .hero aside.hero-card h3,main .hero aside.hero-card h2{color:#102d49}
 main .hero aside.hero-card .eyebrow{color:#086da9}
 img[alt="Sure Step Marine logo"]{height:auto}
+
+/* Existing three-line menu toggles must not draw two extra pseudo-element bars. */
+@media(max-width:980px){
+  header nav .mobile-menu-toggle:has(>span:nth-child(2)){display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:5px;min-width:44px;min-height:44px}
+  header nav .mobile-menu-toggle:has(>span:nth-child(2))::before,
+  header nav .mobile-menu-toggle:has(>span:nth-child(2))::after{content:none;display:none}
+  header nav .mobile-menu-toggle:has(>span:nth-child(2))[aria-expanded="true"] span:first-child,
+  header nav .mobile-menu-toggle:has(>span:nth-child(2))[aria-expanded="true"] span:last-child{opacity:1}
+}

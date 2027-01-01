@@ -7,7 +7,7 @@
     const production = businessDomain || location.hostname === 'candid-froyo-e46c04.netlify.app';
     const qa=businessDomain&&location.protocol==='https:'&&form.id==='quoteForm'&&new URLSearchParams(location.search).get('qa')==='ssm-20270101-f31d98eb7c2a';
     const live = businessDomain && location.protocol === 'https:' && (form.dataset.enabled === 'true'||qa);
-    const endpoint = 'https://formsubmit.co/surestepmarine@gmail.com';
+    const endpoint = form.dataset.provider === 'netlify' ? '/thanks.html' : 'https://formsubmit.co/surestepmarine@gmail.com';
     form.addEventListener('submit', event => {
       if (!live) {
         event.preventDefault();
@@ -21,7 +21,7 @@
         if(form.querySelector('#name').value!=='SSM TEST'||form.querySelector('#email').value.toLowerCase()!=='surestepmarine@gmail.com'){
           event.preventDefault();notice.textContent='Test mode only: use the SSM TEST name and business inbox.';notice.focus();return;
         }
-        form.querySelector('[name="_subject"]').value='SSM TEST — Quote Form Delivery';
+        form.querySelector('#requestMode').value='SSM TEST — internal delivery verification';
       }
       form.action = endpoint;
     });

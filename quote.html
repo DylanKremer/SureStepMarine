@@ -440,7 +440,7 @@
         <div class="eyebrow">Start your project</div>
         <h1>Request a <span>Quote</span></h1>
         <p>Tell us what you need and share any photos, measurements, or drawings that will help us quote the job.</p>
-        <div class="ssm-booking"><p><strong>How to book:</strong> Call or email with your boat make, model, year, location, desired coverage and photos. After accepting your quote, a 50% deposit reserves your project; the balance is due at completion.</p><p>Serving Wilmington, NC, through Charleston, SC.</p></div><div class="direct-contact" aria-label="Contact Sure Step Marine"><strong>Call or email for a quote</strong><a href="tel:+18434815507">Call (843) 481-5507</a><a href="mailto:surestepmarine@gmail.com">Email us</a></div>
+        <div class="ssm-booking"><p><strong>How to book:</strong> Share your boat make, model, year, location and desired coverage using the form, or contact us directly. After accepting your quote, a 50% deposit reserves your project; the balance is due at completion.</p><p>Serving Wilmington, NC, through Charleston, SC.</p></div><div class="direct-contact" aria-label="Contact Sure Step Marine"><strong>Call or email for a quote</strong><a href="tel:+18434815507">Call (843) 481-5507</a><a href="mailto:surestepmarine@gmail.com">Email us</a></div>
         <div class="steps" data-decking-only>
           <div class="step-chip"><strong>01</strong>Contact</div>
           <div class="step-chip"><strong>02</strong>Your Boat</div>
@@ -453,15 +453,13 @@
     <section class="page">
       <div class="wrap layout">
         <form class="form-card" id="quoteForm"
-          data-intake inert
-          method="POST"
-          enctype="multipart/form-data">
+          data-intake data-provider="netlify" inert
+          name="quote-request" data-netlify="true" netlify-honeypot="bot-field"
+          method="POST" action="/thanks.html">
           <p class="intake-notice" role="status" tabindex="-1">Online submission is not yet available. Please contact Sure Step Marine at (843) 481-5507 or surestepmarine@gmail.com.</p>
-          <input type="hidden" name="_subject" value="New Sure Step Marine Quote Request" />
-          <input type="hidden" name="_url" value="https://surestepmarine.com/quote" />
-          <input type="hidden" name="_next" value="https://surestepmarine.com/thanks.html" />
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-          <input type="hidden" name="_template" value="table" />
+          <p hidden><label>Do not fill this field <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="coverageSummary" id="coverageSummary">
+          <input type="hidden" name="requestMode" id="requestMode" value="Customer inquiry">
           <div class="form-section">
             <div class="field">
               <label for="project">What are you looking for?</label>
@@ -525,6 +523,7 @@
             </div>
             <div class="field-label" style="margin-bottom:10px;">Pattern</div>
             <div class="choice-grid">
+              <label class="radio-card"><input type="radio" name="pattern" value="Plain" /><span class="choice-copy"><strong>Plain</strong><span>Clean decking without a routed pattern.</span></span></label>
               <label class="radio-card"><input type="radio" name="pattern" value="Faux Teak" /><span class="choice-copy"><strong>Faux Teak</strong><span>Classic linear marine decking pattern.</span></span></label>
               <label class="radio-card"><input type="radio" name="pattern" value="Diamond" /><span class="choice-copy"><strong>Diamond</strong><span>Sportier repeating diamond layout.</span></span></label>
               <label class="radio-card"><input type="radio" name="pattern" value="Topographic" /><span class="choice-copy"><strong>Topographic</strong><span>Contour-map inspired routed line layout.</span></span></label>
@@ -533,6 +532,8 @@
             <div class="grid-2" style="margin-top:18px;">
               <div class="field"><label for="topColor">Top Color <span class="optional">(optional)</span></label><select id="topColor" name="topColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div>
               <div class="field"><label for="bottomColor">Exposed / Bottom Color <span class="optional">(optional)</span></label><select id="bottomColor" name="bottomColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div>
+              <div class="field"><label for="helmPad">Separate 13 mm helm pad?</label><select id="helmPad" name="helmPad"><option value="unknown">Not sure yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+              <div class="field"><label for="logoCount">Custom logos</label><select id="logoCount" name="logoCount"><option value="unknown">Not sure yet</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option><option value="3+">Three or more</option></select></div>
               <div class="field full"><div class="hint" style="margin:-3px 0 10px;">Available colors are shown on Sure Step Marine's current color chart. Final colors are confirmed from physical samples.</div><label for="customDetails">Custom Details <span class="optional">(optional)</span></label><input id="customDetails" name="customDetails" type="text" placeholder="Boat name, logo, fish ruler, border, custom artwork, etc." /></div>
             </div>
           </div>
@@ -554,18 +555,15 @@
               <div><h2>Photos &amp; Project Details</h2><p>Show us the deck area, mounting location, or part you want made.</p></div>
             </div>
             <div class="upload-box">
-              <div class="upload-icon">+</div>
-              <strong>Upload Photos, Artwork, or PDF Drawings</strong>
-              <p>Add photos of the work area or existing part, and include any drawings or artwork you have. You can select JPEG, PNG, WebP images or PDFs, up to 10 MB total. Avoid identity documents, payment details, or other sensitive information.</p>
-              <input id="photos" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple />
-              <div id="fileList"></div>
+              <strong>Send Photos, Artwork, or Drawings</strong>
+              <p>Submit your request below, then email any photos or drawings to <a href="mailto:surestepmarine@gmail.com?subject=Quote%20request%20photos">surestepmarine@gmail.com</a>. Include the same name and boat make/model so we can match them to your request. Do not send payment details or sensitive documents.</p>
             </div>
             <div class="field" style="margin-top:20px;"><label for="notes">Project Details <span id="notesOptional" class="optional">(optional)</span></label><textarea id="notes" name="notes" placeholder="Describe what you need, including dimensions, quantity, mounting details, or design ideas if you know them."></textarea></div>
           </div>
 
           <div class="form-section">
             <div class="submit-row">
-              <div class="submit-note"><label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" name="Quote contact consent" value="Yes" required style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Sure Step Marine may contact me about this project.</label>We use FormSubmit to deliver your quote request and uploads to our business inbox. No payment is collected. Final pricing is confirmed after reviewing your project.</div>
+              <div class="submit-note"><label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" name="Quote contact consent" value="Yes" required style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Sure Step Marine may contact me about this project.</label>We use Netlify Forms to save your quote request and notify our business inbox. No payment is collected. Final pricing is confirmed after reviewing your project.</div>
               <button class="btn btn-primary submit-btn" type="submit" disabled>Submit Quote Request</button>
             </div>
             
@@ -599,8 +597,6 @@
   <div class="wrap ssm-footer-contact"><div class="ssm-footer-region"><strong>Serving Wilmington, NC, through Charleston, SC</strong><span>Core service areas: Myrtle Beach, Murrells Inlet, North Myrtle Beach, Little River, Calabash &amp; Georgetown.</span></div><div class="ssm-footer-links"><a href="tel:+18434815507">Call (843) 481-5507</a><a href="mailto:surestepmarine@gmail.com">surestepmarine@gmail.com</a><a href="about.html">About Us</a><a href="boat-flooring-myrtle-beach.html">Service Area</a><a href="warranty-care.html">Warranty &amp; Care</a></div></div></footer>
 
   <script>
-    const photos = document.getElementById('photos');
-
     const params = new URLSearchParams(window.location.search);
     const project = document.getElementById('project');
     const requestedProject = params.get('project');
@@ -646,18 +642,10 @@
       const patternField = document.querySelector('input[name="pattern"][value="' + CSS.escape(patternParam) + '"]');
       if (patternField) patternField.checked = true;
     }
-    const fileList = document.getElementById('fileList');
-    photos.addEventListener('change', () => {
-      if (!photos.files.length) { photos.setCustomValidity(''); fileList.textContent = ''; return; }
-      const names = Array.from(photos.files).map(f => f.name);
-      const size=Array.from(photos.files).reduce((sum,f)=>sum+f.size,0);
-      const allowed=['image/jpeg','image/png','image/webp','application/pdf'];
-      const error=size>10*1024*1024?'Attachments exceed 10 MB total. Choose smaller files or send without attachments.':Array.from(photos.files).some(f=>!allowed.includes(f.type))?'Choose JPEG, PNG, WebP or PDF files.':'';
-      photos.setCustomValidity(error);
-      fileList.textContent=error||names.length+' file'+(names.length===1?'':'s')+' selected: '+names.join(', ');
-      if(error)photos.reportValidity();
+    document.getElementById('quoteForm').addEventListener('submit', () => {
+      const covered = [...document.querySelectorAll('input[name="areas"]:checked')].map(f => f.value);
+      document.getElementById('coverageSummary').value = covered.join(', ');
     });
-
   </script>
 <script src="assets/mobile.js"></script>
 
