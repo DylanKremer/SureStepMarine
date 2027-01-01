@@ -13,3 +13,10 @@
 .ssm-booking p{margin:0 0 6px}
 @media(min-width:981px) and (max-width:1250px){header nav{gap:12px!important}.brand img{width:190px!important}.nav-links{gap:12px!important;font-size:.87rem!important}.nav-links a{white-space:nowrap}.nav-cta{padding:10px 12px!important;white-space:nowrap}}
 @media(max-width:600px){.ssm-footer-links{display:grid;gap:1px}.ssm-service-strip{padding:24px 0!important}}
+
+/* High-contrast footer, consistent across the public site. */
+footer{background:#0a2337!important;color:#fff!important}
+footer .ssm-footer-contact,footer .ssm-footer-region,footer .ssm-footer-region strong,footer .ssm-footer-region span{color:#fff!important}
+footer .ssm-footer-contact{border-top-color:#52758e}
+footer .ssm-footer-links a{color:#fff!important;text-decoration:underline}
+footer .ssm-footer-links a:hover,footer .ssm-footer-links a:focus-visible{color:#8fd8ff!important}
