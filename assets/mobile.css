@@ -96,3 +96,68 @@
   .faq-item summary{font-size:.98rem}
   .footer-logo{max-width:190px}
 }
+
+
+/* Brand palette — inspired by the approved navy/electric-blue print collateral.
+   Keep form and product surfaces light for legibility. */
+:root{
+  --ssm-ink:#091e32;
+  --ssm-navy:#102d49;
+  --ssm-blue:#087fca;
+  --ssm-electric:#40b9f7;
+  --bg:#f5f8fb;
+  --panel:#fff;
+  --panel2:#e8f0f7;
+  --panel-2:#e8f0f7;
+  --text:#10283f;
+  --muted:#536b80;
+  --accent:#087fca;
+  --accent2:#0b70ad;
+  --accent-2:#0b70ad;
+  --navy:#102d49;
+  --line:rgba(9,30,50,.14);
+}
+body{background:var(--bg);color:var(--text)}
+header{border-top:4px solid #102d49;border-bottom:1px solid #cbdde9;background:rgba(255,255,255,.97)}
+header nav .nav-links a{color:#18374f}
+header nav .nav-links a:hover{color:#087fca}
+.btn-primary{background:#0871b6;color:#fff;border-color:#0871b6}
+.btn-primary:hover{background:#075d96;color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #40b9f7;outline-offset:3px}
+main .hero,main .quote-hero{
+  background:radial-gradient(ellipse at 83% 25%,#164a71 0,transparent 57%),linear-gradient(128deg,#071a2d 0%,#102d49 74%,#0b2740 100%);
+  color:#fff;border-bottom:1px solid rgba(64,185,247,.35)
+}
+main .hero:before,main .quote-hero:before{opacity:.13;mix-blend-mode:screen}
+main .hero:after,main .quote-hero:after{opacity:.17}
+main .hero h1,main .quote-hero h1{color:#f4f9ff;text-shadow:0 2px 16px rgba(0,0,0,.15)}
+main .hero h1 span,main .quote-hero h1 span{color:#52c4ff}
+main .hero .eyebrow,main .quote-hero .eyebrow{color:#72ceff}
+main .hero .hero-grid > div:first-child > p,main .quote-hero .hero-copy > p,main .hero > .wrap > p,main .hero .hero-copy > p{color:#d6e6f3}
+main .hero .btn-primary{background:#087ac5;color:white;border-color:#168fda}
+main .hero .btn-secondary{background:#f7fbff;border-color:#c9dbe8;color:#102d49}
+main .hero .btn-secondary:hover{background:white;color:#0871b6}
+.hero-card{border-color:rgba(255,255,255,.25);box-shadow:0 22px 55px rgba(0,0,0,.25)}
+.dark-section,main section.dark{background:#e8f0f7;border-color:#d0dfeb}
+.feature,.pattern-card,.step,.side-card,.form-card{border-color:#d5e1ec}
+footer{background:#0b2238;border-top:3px solid #168fda;color:#d2e3f2}
+footer .footer-row{color:#d2e3f2}
+footer .footer-row img{background:white;border-radius:8px;padding:6px}
+footer a{color:#d2e3f2}
+@media(max-width:700px){header{border-top-width:3px}}
+
+main .hero .supplier-card{color:#10283f}
+main .hero .supplier-card h3{color:#102d49}
+main .hero .supplier-card p{color:#536b80}
+main .hero .supplier-card .eyebrow{color:#0b70ad}
+main #starboard.topo{background:linear-gradient(130deg,#091e32,#153b5b);color:#f4f9ff}
+main #starboard.topo:before{opacity:.12;mix-blend-mode:screen}
+main #starboard .section-head p{color:#d6e6f3}
+main #starboard .product-card{color:#10283f}
+main #starboard .btn-secondary{background:#f7fbff;color:#102d49;border-color:#c9dbe8}
+
+/* White information cards retain readable text inside the navy hero. */
+main .hero aside.hero-card{color:#102d49}
+main .hero aside.hero-card h3,main .hero aside.hero-card h2{color:#102d49}
+main .hero aside.hero-card .eyebrow{color:#086da9}
+img[alt="Sure Step Marine logo"]{height:auto}
