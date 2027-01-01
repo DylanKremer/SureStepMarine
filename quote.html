@@ -458,6 +458,8 @@
           enctype="multipart/form-data">
           <p class="intake-notice" role="status" tabindex="-1">Online submission is not yet available. Please contact Sure Step Marine at (843) 481-5507 or surestepmarine@gmail.com.</p>
           <input type="hidden" name="_subject" value="New Sure Step Marine Quote Request" />
+          <input type="hidden" name="_url" value="https://surestepmarine.com/quote" />
+          <input type="hidden" name="_next" value="https://surestepmarine.com/thanks.html" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
           <input type="hidden" name="_template" value="table" />
           <div class="form-section">
@@ -554,8 +556,8 @@
             <div class="upload-box">
               <div class="upload-icon">+</div>
               <strong>Upload Photos, Artwork, or PDF Drawings</strong>
-              <p>Add photos of the work area or existing part, and include any drawings or artwork you have. You can select multiple files, up to 10 MB total.</p>
-              <input id="photos" name="attachment" type="file" accept="image/*,.pdf" multiple />
+              <p>Add photos of the work area or existing part, and include any drawings or artwork you have. You can select JPEG, PNG, WebP images or PDFs, up to 10 MB total. Avoid identity documents, payment details, or other sensitive information.</p>
+              <input id="photos" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple />
               <div id="fileList"></div>
             </div>
             <div class="field" style="margin-top:20px;"><label for="notes">Project Details <span id="notesOptional" class="optional">(optional)</span></label><textarea id="notes" name="notes" placeholder="Describe what you need, including dimensions, quantity, mounting details, or design ideas if you know them."></textarea></div>
@@ -563,7 +565,7 @@
 
           <div class="form-section">
             <div class="submit-row">
-              <div class="submit-note">Submitting this form sends your project information and uploads to Sure Step Marine for review. Final pricing is confirmed after we have enough information to accurately scope the job.</div>
+              <div class="submit-note"><label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" name="Quote contact consent" value="Yes" required style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Sure Step Marine may contact me about this project.</label>We use FormSubmit to deliver your quote request and uploads to our business inbox. No payment is collected. Final pricing is confirmed after reviewing your project.</div>
               <button class="btn btn-primary submit-btn" type="submit" disabled>Submit Quote Request</button>
             </div>
             
@@ -646,9 +648,14 @@
     }
     const fileList = document.getElementById('fileList');
     photos.addEventListener('change', () => {
-      if (!photos.files.length) { fileList.textContent = ''; return; }
+      if (!photos.files.length) { photos.setCustomValidity(''); fileList.textContent = ''; return; }
       const names = Array.from(photos.files).map(f => f.name);
-      fileList.textContent = names.length + ' file' + (names.length === 1 ? '' : 's') + ' selected: ' + names.join(', ');
+      const size=Array.from(photos.files).reduce((sum,f)=>sum+f.size,0);
+      const allowed=['image/jpeg','image/png','image/webp','application/pdf'];
+      const error=size>10*1024*1024?'Attachments exceed 10 MB total. Choose smaller files or send without attachments.':Array.from(photos.files).some(f=>!allowed.includes(f.type))?'Choose JPEG, PNG, WebP or PDF files.':'';
+      photos.setCustomValidity(error);
+      fileList.textContent=error||names.length+' file'+(names.length===1?'':'s')+' selected: '+names.join(', ');
+      if(error)photos.reportValidity();
     });
 
   </script>

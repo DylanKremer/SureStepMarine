@@ -5,7 +5,8 @@
     const button = form.querySelector('button[type="submit"]');
     const businessDomain = ['surestepmarine.com','www.surestepmarine.com'].includes(location.hostname);
     const production = businessDomain || location.hostname === 'candid-froyo-e46c04.netlify.app';
-    const live = businessDomain && location.protocol === 'https:' && form.dataset.enabled === 'true';
+    const qa=businessDomain&&location.protocol==='https:'&&form.id==='quoteForm'&&new URLSearchParams(location.search).get('qa')==='ssm-20270101-f31d98eb7c2a';
+    const live = businessDomain && location.protocol === 'https:' && (form.dataset.enabled === 'true'||qa);
     const endpoint = 'https://formsubmit.co/surestepmarine@gmail.com';
     form.addEventListener('submit', event => {
       if (!live) {
@@ -16,10 +17,17 @@
         }
         return;
       }
+      if(qa){
+        if(form.querySelector('#name').value!=='SSM TEST'||form.querySelector('#email').value.toLowerCase()!=='surestepmarine@gmail.com'){
+          event.preventDefault();notice.textContent='Test mode only: use the SSM TEST name and business inbox.';notice.focus();return;
+        }
+        form.querySelector('[name="_subject"]').value='SSM TEST — Quote Form Delivery';
+      }
       form.action = endpoint;
     });
     if (live) {
-      notice.hidden = true;
+      notice.hidden = !qa;
+      if(qa)notice.textContent='Controlled quote form test: enter fictional information only. No customer quote is created.';
       form.inert = false;
       button.disabled = false;
     } else if (!production) {
