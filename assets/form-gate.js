@@ -3,8 +3,9 @@
   for (const form of document.querySelectorAll('form[data-intake]')) {
     const notice = form.querySelector('.intake-notice');
     const button = form.querySelector('button[type="submit"]');
-    const production = ['surestepmarine.com','www.surestepmarine.com'].includes(location.hostname);
-    const live = production && location.protocol === 'https:' && form.dataset.enabled === 'true';
+    const businessDomain = ['surestepmarine.com','www.surestepmarine.com'].includes(location.hostname);
+    const production = businessDomain || location.hostname === 'candid-froyo-e46c04.netlify.app';
+    const live = businessDomain && location.protocol === 'https:' && form.dataset.enabled === 'true';
     const endpoint = 'https://formsubmit.co/surestepmarine@gmail.com';
     form.addEventListener('submit', event => {
       if (!live) {
