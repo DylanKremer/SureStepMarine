@@ -413,6 +413,46 @@
 <meta name="twitter:image" content="https://surestepmarine.com/assets/optimized/brand-640.webp">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://surestepmarine.com/"},{"@type":"ListItem","position":2,"name":"Request a Custom Boat Decking Quote","item":"https://surestepmarine.com/quote"}]}]}</script>
+<style>
+.quote-hero{padding:38px 0 32px!important}
+.quote-hero .hero-copy h1{font-size:clamp(2.35rem,6vw,4.35rem)!important;line-height:1.04!important}
+.quote-hero .hero-copy>p{margin-top:10px;max-width:640px}
+.quote-hero .direct-contact{margin-top:12px}
+.page{padding:24px 0 60px!important}
+.form-section{padding:23px 26px!important}
+.section-title{margin-bottom:15px}
+.section-title h2{font-size:1.15rem}
+.grid-2,.grid-3{gap:12px}
+.quick-fieldset{min-width:0;border:0;padding:0;margin:0 0 16px}
+.quick-fieldset:last-child{margin-bottom:0}
+.quick-fieldset legend{color:#2e4354;font-size:.88rem;font-weight:800;margin-bottom:8px}
+.quick-choices{display:flex;flex-wrap:wrap;gap:7px}
+.quick-chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1px solid #cbdde9;border-radius:8px;background:#fff;padding:7px 11px;cursor:pointer;line-height:1.2}
+.quick-chip input{accent-color:#087fca;flex:0 0 auto;margin:0}
+.quick-chip:has(input:checked){background:#e5f2fb;border-color:#087fca;color:#103a57}
+.quick-chip:has(input:focus-visible){outline:3px solid #40b9f7;outline-offset:2px}
+.quick-notes textarea{min-height:70px}
+.quick-extra summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:1rem;color:var(--navy);font-weight:800;list-style:none}
+.quick-extra summary::-webkit-details-marker{display:none}
+.quick-extra-icon::before{content:"+";font-size:1.4rem;color:var(--accent)}
+.quick-extra[open] .quick-extra-icon::before{content:"−"}
+.quick-detail-content{padding-top:16px}
+.quick-detail-note{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.quick-detail-group{margin-top:16px}
+.quick-extra .upload-box{margin-top:18px}
+.quick-submit .submit-row{display:flex;align-items:flex-start}
+.quick-submit .submit-btn{min-height:50px}
+@media(max-width:620px){
+ .quote-hero{padding:28px 0 22px!important}
+ .quote-hero .direct-contact{padding:8px;gap:8px}
+ .page{padding:18px 0 42px!important}
+ .form-section{padding:17px 15px!important}
+ .section-title{margin-bottom:12px;gap:10px}
+ .quick-choices{gap:6px}
+ .quick-chip{font-size:.82rem;padding:8px 9px;min-height:44px}
+ .quick-submit .submit-btn{width:100%}
+}
+</style>
 </head>
 <body>
   <header>
@@ -439,15 +479,9 @@
       <div class="wrap hero-copy">
         <div class="eyebrow">Start your project</div>
         <h1>Request a <span>Quote</span></h1>
-        <p>Tell us what you need and share any photos, measurements, or drawings that will help us quote the job.</p>
+        <p>Send a quick request. Share what you know about your boat and we’ll help with the details.</p>
         <div class="direct-contact" aria-label="Contact Sure Step Marine"><strong>Prefer to call or email?</strong><a href="tel:+18434815507">Call (843) 481-5507</a><a href="mailto:surestepmarine@gmail.com">Email us</a></div>
-        <div class="steps" data-decking-only>
-          <div class="step-chip"><strong>01</strong>Contact</div>
-          <div class="step-chip"><strong>02</strong>Your Boat</div>
-          <div class="step-chip"><strong>03</strong>Your Decking</div>
-          <div class="step-chip"><strong>04</strong>Photos &amp; Project Details</div>
         </div>
-      </div>
     </section>
 
     <section class="page">
@@ -460,9 +494,8 @@
           <p hidden><label>Do not fill this field <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="coverageSummary" id="coverageSummary">
           <input type="hidden" name="requestMode" id="requestMode" value="Customer inquiry">
-          <div class="form-section">
-            <div class="field">
-              <label for="project">What are you looking for?</label>
+          <div class="form-section quick-intro">
+            <div class="field"><label for="project">What are you looking for?</label>
               <select id="project" name="Project Type">
                 <option value="decking">Custom Marine Decking</option>
                 <option value="starboard">StarBoard Products</option>
@@ -470,103 +503,70 @@
               </select>
             </div>
           </div>
-          <div class="form-section">
-            <div class="section-title">
-              <div class="section-no">01</div>
-              <div><h2>Contact Information</h2><p>Who should we contact about the project?</p></div>
-            </div>
+          <div class="form-section quick-contact">
+            <div class="section-title"><div class="section-no">01</div><div><h2>Contact details</h2><p id="contactHint">Just your name and either your phone number or email.</p></div></div>
             <div class="grid-2">
-              <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required /></div>
-              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="(843) 555-1234" required /></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required /></div>
-              <div class="field"><label for="location">Boat Location</label><input id="location" name="location" type="text" placeholder="City, marina, or storage location" /></div>
+              <div class="field full"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" required /></div>
+              <div class="field"><label for="phone">Phone <span class="optional">(or email)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="contactHint" placeholder="(843) 555-1234" /></div>
+              <div class="field"><label for="email">Email <span class="optional">(or phone)</span></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="contactHint" placeholder="you@example.com" /></div>
             </div>
           </div>
-
-          <div class="form-section">
-            <div class="section-title">
-              <div class="section-no">02</div>
-              <div><h2>Your Boat</h2><p>Give us the basic boat information.</p></div>
-            </div>
+          <div class="form-section" data-decking-only>
+            <div class="section-title"><div class="section-no">02</div><div><h2>Your boat</h2><p>Year if known, make and model.</p></div></div>
             <div class="grid-3">
-              <div class="field"><label for="year">Year</label><input id="year" name="year" type="number" min="1950" max="2100" placeholder="2023" /></div>
-              <div class="field"><label for="make">Manufacturer</label><input id="make" name="make" type="text" placeholder="Sea Hunt" /></div>
-              <div class="field"><label for="model">Model</label><input id="model" name="model" type="text" placeholder="27 Gamefish" /></div>
-              <div class="field"><label for="length">Boat Length</label><input id="length" name="length" type="text" placeholder="27 ft" /></div>
-              <div class="field"><label for="boatType">Boat Type</label><select id="boatType" name="boatType"><option value="">Select type</option><option>Center Console</option><option>Bay Boat</option><option>Dual Console</option><option>Deck Boat</option><option>Pontoon</option><option>Skiff</option><option>Sportfishing</option><option>Other</option></select></div>
-              <div class="field" data-decking-only><label for="existing">Existing Decking?</label><select id="existing" name="existing"><option value="">Select</option><option>No existing decking</option><option>EVA / foam decking</option><option>Carpet</option><option>Other material</option></select></div>
+              <div class="field"><label for="year">Year <span class="optional">(optional)</span></label><input id="year" name="year" type="number" inputmode="numeric" min="1950" max="2100" placeholder="2023" /></div>
+              <div class="field"><label for="make">Make</label><input id="make" name="make" type="text" maxlength="100" placeholder="Sea Hunt" required /></div>
+              <div class="field"><label for="model">Model</label><input id="model" name="model" type="text" maxlength="100" placeholder="27 Gamefish" required /></div>
             </div>
           </div>
-
           <div class="form-section" data-decking-only>
-            <div class="section-title">
-              <div class="section-no">03</div>
-              <div><h2>Areas to Cover</h2><p>Select everything you may want included.</p></div>
-            </div>
-            <div class="check-grid">
-              <label class="check-card"><input type="checkbox" name="areas" value="Cockpit" /> Cockpit</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Helm" /> Helm</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Bow" /> Bow</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Swim Platform" /> Swim Platform</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Gunnels" /> Gunnels</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Cooler Tops" /> Cooler Tops</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Fish Box Hatches" /> Fish Box / Hatches</label>
-              <label class="check-card"><input type="checkbox" name="areas" value="Full Boat" /> Full Boat</label>
-            </div>
-            <div class="field" style="margin-top:18px;"><label for="otherAreas">Other areas <span class="optional">(optional)</span></label><input id="otherAreas" name="otherAreas" type="text" placeholder="Anything not listed above" /></div>
+            <div class="section-title"><div class="section-no">03</div><div><h2>Decking preferences</h2><p>Choose what you know. We can help with the rest.</p></div></div>
+            <fieldset class="quick-fieldset"><legend>Coverage <span class="optional">(optional)</span></legend>
+              <div class="quick-choices">
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Full Boat"><span>Full Boat</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Cockpit"><span>Cockpit</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Helm"><span>Helm</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Bow"><span>Bow</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Swim Platform"><span>Swim Platform</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Gunnels"><span>Gunnels</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Cooler Tops"><span>Cooler Tops</span></label>
+                <label class="quick-chip"><input type="checkbox" name="areas" value="Fish Box Hatches"><span>Fish Box / Hatches</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quick-fieldset"><legend>Pattern <span class="optional">(optional)</span></legend>
+              <div class="quick-choices">
+                <label class="quick-chip"><input type="radio" name="pattern" value="Plain"><span>Plain</span></label>
+                <label class="quick-chip"><input type="radio" name="pattern" value="Faux Teak"><span>Faux Teak</span></label>
+                <label class="quick-chip"><input type="radio" name="pattern" value="Diamond"><span>Diamond</span></label>
+                <label class="quick-chip"><input type="radio" name="pattern" value="Topographic"><span>Topographic</span></label>
+                <label class="quick-chip"><input type="radio" name="pattern" value="Custom"><span>Custom</span></label>
+              </div>
+            </fieldset>
           </div>
-
-          <div class="form-section" data-decking-only>
-            <div class="section-title">
-              <div class="section-no">04</div>
-              <div><h2>Design Preferences</h2><p>This gives us a starting point. Nothing here locks you in.</p></div>
-            </div>
-            <div class="field-label" style="margin-bottom:10px;">Pattern</div>
-            <div class="choice-grid">
-              <label class="radio-card"><input type="radio" name="pattern" value="Plain" /><span class="choice-copy"><strong>Plain</strong><span>Clean decking without a routed pattern.</span></span></label>
-              <label class="radio-card"><input type="radio" name="pattern" value="Faux Teak" /><span class="choice-copy"><strong>Faux Teak</strong><span>Classic linear marine decking pattern.</span></span></label>
-              <label class="radio-card"><input type="radio" name="pattern" value="Diamond" /><span class="choice-copy"><strong>Diamond</strong><span>Sportier repeating diamond layout.</span></span></label>
-              <label class="radio-card"><input type="radio" name="pattern" value="Topographic" /><span class="choice-copy"><strong>Topographic</strong><span>Contour-map inspired routed line layout.</span></span></label>
-              <label class="radio-card"><input type="radio" name="pattern" value="Custom" /><span class="choice-copy"><strong>Custom</strong><span>Logos, borders, rulers, artwork, or another layout.</span></span></label>
-            </div>
-            <div class="grid-2" style="margin-top:18px;">
-              <div class="field"><label for="topColor">Top Color <span class="optional">(optional)</span></label><select id="topColor" name="topColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div>
-              <div class="field"><label for="bottomColor">Exposed / Bottom Color <span class="optional">(optional)</span></label><select id="bottomColor" name="bottomColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div>
-              <div class="field"><label for="helmPad">Separate 13 mm helm pad?</label><select id="helmPad" name="helmPad"><option value="unknown">Not sure yet</option><option value="yes">Yes</option><option value="no">No</option></select></div>
-              <div class="field"><label for="logoCount">Custom logos</label><select id="logoCount" name="logoCount"><option value="unknown">Not sure yet</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option><option value="3+">Three or more</option></select></div>
-              <div class="field full"><div class="hint" style="margin:-3px 0 10px;">Available colors are shown on Sure Step Marine's current color chart. Final colors are confirmed from physical samples.</div><label for="customDetails">Custom Details <span class="optional">(optional)</span></label><input id="customDetails" name="customDetails" type="text" placeholder="Boat name, logo, fish ruler, border, custom artwork, etc." /></div>
-            </div>
+          <div class="form-section quick-notes">
+            <div class="field"><label for="notes">Project details <span id="notesOptional" class="optional">(optional)</span></label><textarea id="notes" name="notes" maxlength="3000" placeholder="Anything else you'd like us to know?"></textarea></div>
           </div>
-
-          <div class="form-section">
-            <div class="section-title">
-              <div class="section-no" id="servicesSectionNumber">05</div>
-              <div><h2>Project Services</h2><p>Tell us how much of the process you need us to handle.</p></div>
+          <details class="form-section quick-extra" id="extraDetails">
+            <summary><span>Additional options <span class="optional">(optional)</span></span><span class="quick-extra-icon" aria-hidden="true"></span></summary>
+            <div class="quick-detail-content">
+              <p class="quick-detail-note">Add these details if you know them, or skip and submit now.</p>
+              <div class="grid-2"><div class="field"><label for="location">Boat Location</label><input id="location" name="location" type="text" placeholder="City, marina, or storage location" /></div><div class="field"><label for="length">Boat Length</label><input id="length" name="length" type="text" placeholder="27 ft" /></div><div class="field"><label for="boatType">Boat Type</label><select id="boatType" name="boatType"><option value="">Select type</option><option>Center Console</option><option>Bay Boat</option><option>Dual Console</option><option>Deck Boat</option><option>Pontoon</option><option>Skiff</option><option>Sportfishing</option><option>Other</option></select></div><div class="field"><label for="timing">Desired Timing <span class="optional">(optional)</span></label><select id="timing" name="timing"><option value="">No specific deadline</option><option>As soon as possible</option><option>Within 30 days</option><option>1–3 months</option><option>3+ months</option></select></div></div>
+              <div data-decking-only class="quick-detail-group">
+                <div class="grid-2">
+                  <div class="field"><label for="existing">Existing Decking?</label><select id="existing" name="existing"><option value="">Select</option><option>No existing decking</option><option>EVA / foam decking</option><option>Carpet</option><option>Other material</option></select></div><div class="field"><label for="install">Installation</label><select id="install" name="install"><option value="">Not sure yet</option><option>Yes — professional installation</option><option>No — material only / self install</option></select></div><div class="field"><label for="topColor">Top Color <span class="optional">(optional)</span></label><select id="topColor" name="topColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div><div class="field"><label for="bottomColor">Exposed / Bottom Color <span class="optional">(optional)</span></label><select id="bottomColor" name="bottomColor"><option value="">Not sure yet</option><option value="White">White</option><option value="Light Gray">Light Gray</option><option value="Gray">Gray</option><option value="Cool Gray">Cool Gray</option><option value="Pewter">Pewter</option><option value="Charcoal">Charcoal</option><option value="Black">Black</option><option value="Purple">Purple</option><option value="Kashmir">Kashmir</option><option value="Teak">Teak</option><option value="Mojave">Mojave</option><option value="Mocha">Mocha</option><option value="Cappuccino">Cappuccino</option><option value="Brown">Brown</option><option value="Dark Red">Dark Red</option><option value="Bright Pink">Bright Pink</option><option value="Orange">Orange</option><option value="Yellow">Yellow</option><option value="Seafoam">Seafoam</option><option value="Green">Green</option><option value="Bright Green">Bright Green</option><option value="Royal Blue">Royal Blue</option><option value="Dark Blue">Dark Blue</option><option value="Sky Blue">Sky Blue</option><option value="BBA">BBA</option><option value="OBT">OBT</option><option value="GBW">GBW</option><option value="SNOW">SNOW</option><option value="BGW">BGW</option><option value="BBS">BBS</option><option value="RWB">RWB</option><option value="BW">BW</option><option value="PKS">PKS</option><option value="PS">PS</option><option value="TS">TS</option><option value="GB">GB</option><option value="WBG">WBG</option></select></div><div class="field"><label for="helmPad">Separate 13 mm helm pad?</label><select id="helmPad" name="helmPad"><option value="unknown">Not sure yet</option><option value="yes">Yes</option><option value="no">No</option></select></div><div class="field"><label for="logoCount">Custom logos</label><select id="logoCount" name="logoCount"><option value="unknown">Not sure yet</option><option value="0">None</option><option value="1">One</option><option value="2">Two</option><option value="3+">Three or more</option></select></div>
+                  <div class="field"><label for="otherAreas">Other areas <span class="optional">(optional)</span></label><input id="otherAreas" name="otherAreas" type="text" maxlength="250" placeholder="Anything not listed above" /></div>
+                  <div class="field"><label for="customDetails">Custom details <span class="optional">(optional)</span></label><input id="customDetails" name="customDetails" type="text" maxlength="500" placeholder="Logo, fish ruler, border, artwork, etc." /></div>
+                </div>
+                <p class="hint">Final colors are confirmed from physical samples.</p>
+              </div>
+              <div class="upload-box"><strong>Photos, artwork or drawings</strong><p>Submit your request first, then email photos to <a href="mailto:surestepmarine@gmail.com?subject=Quote%20request%20photos">surestepmarine@gmail.com</a>. Include the same name and boat make/model. Do not send payment details or sensitive documents.</p></div>
             </div>
-            <div class="grid-2">
-              <div class="field"><label for="install">Installation</label><select id="install" name="install"><option value="">Not sure yet</option><option>Yes — professional installation</option><option>No — material only / self install</option></select></div>
-              <div class="field"><label for="timing">Desired Timing <span class="optional">(optional)</span></label><select id="timing" name="timing"><option value="">No specific deadline</option><option>As soon as possible</option><option>Within 30 days</option><option>1–3 months</option><option>3+ months</option></select></div>
-            </div>
-          </div>
-
-          <div class="form-section">
-            <div class="section-title">
-              <div class="section-no" id="detailsSectionNumber">06</div>
-              <div><h2>Photos &amp; Project Details</h2><p>Show us the deck area, mounting location, or part you want made.</p></div>
-            </div>
-            <div class="upload-box">
-              <strong>Send Photos, Artwork, or Drawings</strong>
-              <p>Submit your request below, then email any photos or drawings to <a href="mailto:surestepmarine@gmail.com?subject=Quote%20request%20photos">surestepmarine@gmail.com</a>. Include the same name and boat make/model so we can match them to your request. Do not send payment details or sensitive documents.</p>
-            </div>
-            <div class="field" style="margin-top:20px;"><label for="notes">Project Details <span id="notesOptional" class="optional">(optional)</span></label><textarea id="notes" name="notes" placeholder="Describe what you need, including dimensions, quantity, mounting details, or design ideas if you know them."></textarea></div>
-          </div>
-
-          <div class="form-section">
+          </details>
+          <div class="form-section quick-submit">
             <div class="submit-row">
-              <div class="submit-note"><label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" name="Quote contact consent" value="Yes" required style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Sure Step Marine may contact me about this project.</label>We use Netlify Forms to save your quote request and notify our business inbox. No payment is collected. Final pricing is confirmed after reviewing your project.</div>
+              <div class="submit-note"><label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:10px"><input type="checkbox" name="Quote contact consent" value="Yes" required style="width:18px;min-height:18px;margin-top:3px;flex:none"> I agree that Sure Step Marine may contact me about this project.</label>Netlify Forms saves your request and notifies our business inbox. No payment is collected; pricing is confirmed after review.</div>
               <button class="btn btn-primary submit-btn" type="submit" disabled>Submit Quote Request</button>
             </div>
-            
           </div>
         </form>
 
@@ -609,8 +609,14 @@
     const model = document.getElementById('model');
     const notes = document.getElementById('notes');
     const notesOptional = document.getElementById('notesOptional');
-    const servicesSectionNumber = document.getElementById('servicesSectionNumber');
-    const detailsSectionNumber = document.getElementById('detailsSectionNumber');
+    const phone = document.getElementById('phone');
+    const email = document.getElementById('email');
+    function validateContact() {
+      email.setCustomValidity(phone.value.trim() || email.value.trim() ? '' : 'Please enter a phone number or email.');
+    }
+    phone.addEventListener('input', validateContact);
+    email.addEventListener('input', validateContact);
+    validateContact();
 
     function updateProjectFields() {
       const isDecking = project.value === 'decking';
@@ -624,26 +630,24 @@
       model.required = isDecking;
       notes.required = !isDecking;
       notesOptional.hidden = !isDecking;
-      servicesSectionNumber.textContent = isDecking ? '05' : '03';
-      detailsSectionNumber.textContent = isDecking ? '06' : '04';
     }
-
     project.addEventListener('change', updateProjectFields);
     updateProjectFields();
 
+    const topField = document.getElementById('topColor');
+    const bottomField = document.getElementById('bottomColor');
     const topParam = params.get('topColor');
     const bottomParam = params.get('bottomColor');
     const patternParam = params.get('pattern');
-    const topField = document.getElementById('topColor');
-    const bottomField = document.getElementById('bottomColor');
-    if (topField && topParam) topField.value = topParam;
-    if (bottomField && bottomParam) bottomField.value = bottomParam;
+    if (topParam) topField.value = topParam;
+    if (bottomParam) bottomField.value = bottomParam;
+    if ((topParam || bottomParam) && project.value === 'decking') document.getElementById('extraDetails').open = true;
     if (patternParam) {
-      const patternField = document.querySelector('input[name="pattern"][value="' + CSS.escape(patternParam) + '"]');
-      if (patternField) patternField.checked = true;
+      const selected = Array.from(document.querySelectorAll('input[name="pattern"]')).find(input => input.value === patternParam);
+      if (selected) selected.checked = true;
     }
     document.getElementById('quoteForm').addEventListener('submit', () => {
-      const covered = [...document.querySelectorAll('input[name="areas"]:checked')].map(f => f.value);
+      const covered = [...document.querySelectorAll('input[name="areas"]:checked:not(:disabled)')].map(f => f.value);
       document.getElementById('coverageSummary').value = covered.join(', ');
     });
   </script>
